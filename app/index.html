@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Countertag: a US Black Friday price desk that compares identical models across stores, with cash prices, reference prices and the time each was read.">
+<meta name="color-scheme" content="light">
+<title>Countertag — US Black Friday price comparison</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="logic.js"></script>
+<script defer src="art.js"></script>
+<script defer src="render.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#rows">Skip to the deals</a>
+
+<header class="top">
+  <div class="top__inner">
+    <a class="brand" href="#/board">
+      <span class="brand__tag" aria-hidden="true">CT</span>
+      <span class="brand__text">
+        <span class="brand__name">Countertag</span>
+        <span class="brand__line">US Black Friday price desk</span>
+      </span>
+    </a>
+    <p class="top__meta" id="top-meta">
+      <span class="pill">Cash prices only</span>
+      <span class="pill pill--quiet">USD</span>
+    </p>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="intro">
+    <h1>Compare Black Friday prices</h1>
+    <p id="intro-scope">
+      The same model or plan, shop against shop, in cash US dollars, with the page each figure came from and when it
+      was read.
+    </p>
+  </section>
+
+  <form class="filters" id="filters" role="search" aria-label="Filter the deals">
+    <div class="field field--grow">
+      <label for="q">Search</label>
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="airpods, vps, sony, adobe…" aria-describedby="q-hint">
+      <p class="hint" id="q-hint">Searches the product, the variant and the store names.</p>
+    </div>
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category" name="category"></select>
+    </div>
+    <div class="field">
+      <label for="store">Store</label>
+      <select id="store" name="store"></select>
+    </div>
+    <div class="field field--discount">
+      <label for="discount">Minimum discount <output id="discount-out" for="discount">any</output></label>
+      <div class="discount-row">
+        <input id="discount" name="discount" type="range" min="0" max="60" step="5" value="0"
+               aria-describedby="discount-out">
+        <div class="quick" role="group" aria-label="Quick discount choices">
+          <button type="button" data-discount="0" aria-pressed="true">Any</button>
+          <button type="button" data-discount="20" aria-pressed="false">20%+</button>
+          <button type="button" data-discount="40" aria-pressed="false">40%+</button>
+        </div>
+      </div>
+    </div>
+    <div class="field field--check">
+      <input id="cross-shop" type="checkbox">
+      <label for="cross-shop" title="Hide SKUs that only one shop has priced">Two shops or more</label>
+    </div>
+    <button class="reset" id="reset" type="button">Clear filters</button>
+  </form>
+
+  <div class="summary" id="summary"></div>
+
+  <div class="board">
+    <section class="list" aria-labelledby="list-heading">
+      <div class="list__head">
+        <h2 id="list-heading">Catalogue</h2>
+        <p class="list__count" id="result-count">0 of 0 SKUs</p>
+      </div>
+      <ul class="rows" id="rows"></ul>
+    </section>
+
+    <section class="compare" id="compare" aria-labelledby="detail-name" aria-live="off">
+      <button class="close" id="compare-close" type="button">← Back to the catalogue</button>
+      <div id="compare-body"></div>
+    </section>
+  </div>
+
+  <p class="live" id="live" role="status" aria-live="polite"></p>
+  <div class="backdrop" id="backdrop" hidden></div>
+</main>
+
+<footer class="foot">
+  <p>
+    <strong>How to read the numbers.</strong> Prices are US dollars in cash, as published on the page named in each
+    offer. “Reference price” is whichever comparison figure the seller published, named in words so a maker’s list
+    price is never confused with a store’s own “was” price. Where a page published no reference price, the row says
+    price only and shows no percentage at all.
+  </p>
+  <p>
+    Stores that block automated reads were checked through a publisher that named the store and its exact price;
+    those offers are marked “publisher report”. A store page showing only a monthly payment is not a price and is
+    excluded. Prices move: the read time on each offer is the trustworthy part.
+  </p>
+</footer>
+</body>
+</html>

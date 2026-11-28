@@ -1,0 +1,26 @@
+[
+  {
+    "file": "1-board.jpg",
+    "path": "#/board",
+    "viewport": { "width": 1440, "height": 1000 },
+    "shows": "The desk at desktop width with no filters: the header's computed read date, the filter bar, a figure strip counted from the data (28 quotes, 22 SKUs, 3 compared across shops), and the AirPods Pro 3 comparison open beside the catalogue. Amazon is $149.00 to the cent while Target and Best Buy match at $149.99, every offer carrying its own page read time and a direct merchant link to that exact item."
+  },
+  {
+    "file": "2-compare.jpg",
+    "path": "#/compare/purevoltage-bolt-16gb",
+    "viewport": { "width": 1440, "height": 1000 },
+    "shows": "The recovered PureVoltage lead: the 16 GB BOLT VPS at $75 a year, sourced to the seller's own press release and badged as such, with the reference spelled out as the usual $56-a-month rate times twelve rather than a billed annual price."
+  },
+  {
+    "file": "3-filtered.jpg",
+    "path": "#/board",
+    "viewport": { "width": 1280, "height": 860 },
+    "shows": "The filters working together: category set to Software and the 20%+ chip pressed, which narrows the board and drops every price-only row, with the PDF Pals Lifetime comparison open and the scope line reporting the filtered count."
+  },
+  {
+    "file": "4-phone.jpg",
+    "path": "#/compare/airpods-pro-3",
+    "viewport": { "width": 390, "height": 844 },
+    "shows": "The phone layout: the AirPods Pro 3 comparison opened full screen from a row, with the single sticky back control at the top and the four shop offers stacked below, each showing its own read time and a merchant link where one was seen."
+  }
+]

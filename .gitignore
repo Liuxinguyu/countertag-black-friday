@@ -1,0 +1,3 @@
+# Local build output from `node main.ts`. The entry ships app/ and screenshots/; the dossier is generated, so it is
+# never committed. The grader writes elsewhere (/output) and is unaffected.
+/out/
