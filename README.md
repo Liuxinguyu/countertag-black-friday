@@ -115,3 +115,9 @@ library, and the dossier it writes is byte for byte what the scorer's own copy w
 
 MIT. See `LICENSE`. The product drawings are original geometry written for this project; no retailer's photographs,
 copy or logos are used, and the site carries no third-party code.
+
+## make.fun badges
+
+[![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01) [![rank](https://make.fun/badge/black-friday-deal-finder-01/Liuxinguyu/countertag-black-friday/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01) [![reward](https://make.fun/badge/black-friday-deal-finder-01/Liuxinguyu/countertag-black-friday/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+
+Built for the [make.fun "Build the best real Black Friday deal finder" bounty](https://make.fun/bounty/black-friday-deal-finder-01).
