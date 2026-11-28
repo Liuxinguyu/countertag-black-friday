@@ -7,26 +7,17 @@ and the gap, rather than listing a pile of links.
 [![Countertag rank](https://make.fun/badge/black-friday-deal-finder-01/Liuxingyu320/countertag-black-friday/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard)
 [![Countertag rewards](https://make.fun/badge/black-friday-deal-finder-01/Liuxingyu320/countertag-black-friday/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
 
-Entry for make.fun's `black-friday-deal-finder-01`, in the repository `Liuxingyu320/countertag-black-friday`.
-It is a static site: no build step, no package install, and no network request at run time. Open `app/index.html`
-straight from disk and it works, because every script is a classic script and every asset is a local file.
+Final-round update in the public fork `Liuxinguyu/countertag-black-friday`. Open `app/index.html` from disk.
+The site runs from local files without a build step.
 
 ## What it does
 
-- **22 SKUs, plans and licences**, **28 verified cash quotes**, **17 shops**, cited to **20 pages** read during this
-  build. Every quote carries the real UTC instant its page was read.
-- **All 19 supplied leads** are shipped, each with a cash price and a **direct HTTPS merchant or listing URL for that
-  exact item**. There is no offer on the board without one.
-- **3 of the 22** are quoted by more than one shop, which is what makes them true comparisons. The others say
-  "one shop" in the row rather than implying a comparison they do not have.
-- Of the 28 prices: **16 read on the merchant's own page**, **2 in the seller's own press release**, **10 from a
-  publisher that names the shop**.
-- A catalogue row shows the sale price, the reference price it is off from, the discount and that page's read time.
-- Selecting a row opens the comparison: the lowest cash price, the gap to the dearest shop, and a bar per offer.
-- **Filters**: labelled search, category and shop selects, a minimum-discount slider with quick chips, and a
-  "two shops or more" switch. Results are announced politely and the empty state says how to get out of it.
-- **Desktop** shows the catalogue beside the live comparison, with merchant links reachable without scrolling.
-  **Phone** opens the comparison full screen with one sticky back control.
+- **44 products and plans**, **50 checked cash quotes** and **17 stores**. The update adds 12 offers read
+  on Dell’s US Black Friday page and 10 Amazon offers from two MacRumors reports.
+- Catalogue rows show the matching store’s cash price, reference, discount, timestamp and direct merchant link.
+- Search accepts model numbers with or without punctuation. Store and discount filters match the same quote.
+  Sort by biggest discount or most recently checked. The comparison panel retains every priced offer for the same SKU.
+- On desktop, the comparison sits beside the catalogue. On mobile, it opens full screen and returns focus to the row.
 
 ## The rules the numbers follow
 
@@ -50,11 +41,13 @@ straight from disk and it works, because every script is a classic script and ev
 ## Sources
 
 Every figure was read on 2026-11-28 UTC. `app/data.js` records, per page, the exact instant its response completed,
-and each offer cites the page it came from; the header, the board caption and the opening line all derive their date
-from those same stamps rather than a hand-written one.
+and each offer cites the page it came from; the header date comes from those same stamps.
 
 | Source | Kind | What was read |
 | --- | --- | --- |
+| [Dell US Black Friday deals](https://www.dell.com/en-us/shop/deals/top-pc-deals) | merchant | 12 laptops, displays and accessories, checked November 28 at 12:51 UTC |
+| [MacRumors Black Friday Apple Watch deals](https://www.macrumors.com/2026/11/27/best-black-friday-apple-watch-deals-2026/) | publisher | Four Apple Watch GPS models at Amazon, checked November 28 at 12:50 UTC |
+| [MacRumors Black Friday Apple roundup](https://www.macrumors.com/2026/11/26/50-best-apple-black-friday-deals/) | publisher | Six Beats and Apple offers at Amazon, checked November 28 at 12:50 UTC |
 | RackNerd Black Friday page | merchant | 1 GB and 2.5 GB KVM VPS, price-only |
 | CometVPS Black Friday page | merchant | Standard 1 GB, price-only |
 | Dell XPS 13 configuration page | merchant | Core 5 320 / 8 GB / 256 GB at $549.99 from $749.99 |
@@ -73,7 +66,7 @@ from those same stamps rather than a hand-written one.
 
 Amazon, Best Buy, Target, Walmart and B&H refuse automated reads of their product pages. Where a price comes from a
 publisher that names the shop, the offer is badged **publisher report**, and its row links only to a merchant URL
-that page actually named. **All 28 offers carry a direct merchant URL** for the exact item — a product, pricing or
+that page actually named. **All 50 offers carry a direct merchant URL** for the exact item — a product, pricing or
 first-party campaign page, never a search or aisle page. Where a retailer blocks automated visits (Amazon, Best Buy,
 Target, Walmart), the price comes from a publisher while the link is the retailer's own SKU permalink, so a shopper
 still lands on the right item. Nothing was read from behind an access control, and no blocked request was repeated.

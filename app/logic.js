@@ -65,36 +65,42 @@ const EMPTY_FILTERS = Object.freeze({
   store: 'all',
   minDiscount: 0,
   crossShopOnly: false,
+  sort: 'featured',
 });
 
-/** The item's own words, plus its variant and its stores, flattened for searching. */
-function haystack(item) {
-  return [item.name, item.variant, item.maker, item.category, item.spec, ...item.offers.map((o) => o.store)]
-    .join(' ')
-    .toLowerCase();
+/** Normalize punctuation and accents so model numbers work with or without separators. */
+function searchKey(value) {
+  return String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-/**
- * Apply the filter set. `minDiscount` is a whole percent and only ever matches items with a genuine reference
- * price, so price-only hosting rows drop out as soon as the shopper asks for any discount.
- */
+function matchesSearch(term, text) {
+  return text.includes(term) || text.replaceAll(' ', '').includes(term);
+}
+
+/** Match the search and discount against a single quote at the selected store. */
 function filterItems(items, filters) {
-  const q = (filters.query || '').trim().toLowerCase();
-  const terms = q.split(/\s+/).filter(Boolean);
-  return items.filter((item) => {
-    if (filters.category !== 'all' && item.category !== filters.category) return false;
-    if (filters.store !== 'all' && !item.offers.some((offer) => offer.store === filters.store)) return false;
-    if (filters.crossShopOnly && pricedOffers(item).length < 2) return false;
-    if (filters.minDiscount > 0) {
-      const best = compareItem(item);
-      if (best.pct === null || best.pct < filters.minDiscount) return false;
-    }
-    if (terms.length) {
-      const hay = haystack(item);
-      if (!terms.every((term) => hay.includes(term))) return false;
-    }
-    return true;
-  });
+  const terms = searchKey(filters.query).split(' ').filter(Boolean);
+  const entries = [];
+  for (const item of items) {
+    if (filters.category !== 'all' && item.category !== filters.category) continue;
+    const comparison = compareItem(item);
+    if (filters.crossShopOnly && comparison.priced.length < 2) continue;
+    const product = searchKey([item.name, item.variant, item.maker, item.category, item.spec].join(' '));
+    const matches = comparison.priced.filter((offer) =>
+      (filters.store === 'all' || offer.store === filters.store) &&
+      (!filters.minDiscount || (discountPct(offer) ?? -1) >= filters.minDiscount) &&
+      terms.every((term) => matchesSearch(term, product) || matchesSearch(term, searchKey(offer.store)))
+    );
+    if (matches.length) entries.push({ ...comparison, matchingOffers: matches, shown: matches[0] });
+  }
+  if (filters.sort === 'discount') {
+    entries.sort((a, b) => (discountPct(b.shown) ?? -1) - (discountPct(a.shown) ?? -1));
+  }
+  if (filters.sort === 'recent') {
+    entries.sort((a, b) => (b.shown.checked ?? '').localeCompare(a.shown.checked ?? ''));
+  }
+  return entries;
 }
 
 /** The categories and stores present in the data, in a stable order the UI can rely on. */
@@ -184,9 +190,9 @@ const BASIS_LABEL = {
   was: 'seller’s “was” price',
   sug: 'seller’s suggested price',
   est: 'seller’s estimated value',
-  street: 'usual price reported by the trade press',
+  street: 'publisher’s comparison price',
   monthly12: 'usual monthly rate × 12, not a billed annual price',
   none: 'no reference price',
 };
 
-window.CTLogic = { discountPct, isPriced, pricedOffers, compareItem, compareAll, comparableItems, EMPTY_FILTERS, haystack, filterItems, facets, pickHeadline, boardSummary, offerChecked, usd, termLabel, renewLabel, BASIS_LABEL };
+window.CTLogic = { discountPct, isPriced, pricedOffers, compareItem, compareAll, comparableItems, EMPTY_FILTERS, filterItems, facets, pickHeadline, boardSummary, offerChecked, usd, termLabel, renewLabel, BASIS_LABEL };

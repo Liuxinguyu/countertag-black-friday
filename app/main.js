@@ -41,6 +41,7 @@
     discount: document.getElementById("discount"),
     discountOut: document.getElementById("discount-out"),
     crossShop: document.getElementById("cross-shop"),
+    sort: document.getElementById("sort"),
     reset: document.getElementById("reset"),
     summary: document.getElementById("summary"),
     rows: document.getElementById("rows"),
@@ -57,11 +58,11 @@
   /** Which item the route asks for, or null when we are on the plain board. */
   function routedItemId() {
     var match = location.hash.match(/^#\/compare\/([^/?#]+)/);
-    return match ? decodeURIComponent(match[1]) : null;
+    return match ? match[1] : null;
   }
 
   function currentEntries() {
-    return L.filterItems(items, state).map(L.compareItem);
+    return L.filterItems(items, state);
   }
 
   function fillSelect(select, values, labelAll) {
@@ -79,6 +80,7 @@
     el.discount.value = String(state.minDiscount);
     el.discountOut.textContent = state.minDiscount === 0 ? "any" : state.minDiscount + "% or more";
     el.crossShop.checked = state.crossShopOnly;
+    el.sort.value = state.sort;
     var buttons = document.querySelectorAll("[data-discount]");
     Array.prototype.forEach.call(buttons, function (button) {
       button.setAttribute("aria-pressed", String(Number(button.dataset.discount) === state.minDiscount));
@@ -107,12 +109,8 @@
     }
     var intro = document.getElementById("intro-scope");
     if (intro) {
-      intro.textContent = whole.items + " SKUs, plans and licences from " + whole.stores + " shops. " +
-        whole.multiStore + " of them are quoted by more than one shop, so those are true comparisons; " +
-        "the rest name a single shop and say so. Of " + whole.quotes + " prices, " + whole.directReads +
-        " were read on the merchant's own page, " + whole.sellerReleases +
-        " in the seller's own press release, and the rest from a publisher that names the shop. " +
-        "Prices here were " + readWindow() + ".";
+      intro.textContent = "Search checked offers from " + whole.stores +
+        " US stores. See what each price is compared with and when it was read.";
     }
   }
 
@@ -122,11 +120,8 @@
     if (state.category !== "all") parts.push(state.category);
     if (state.store !== "all") parts.push(state.store);
     if (state.minDiscount > 0) parts.push(state.minDiscount + "% off or more");
-    if (!parts.length) {
-      return "Whole board: " + items.length + " SKUs and plans, " + readWindow() +
-        ", in US dollars. Each reference price is named by whoever published it.";
-    }
-    return "Filtered to " + parts.join(" \u00b7 ") + ": " + count + " of " + items.length + " SKUs.";
+    if (state.crossShopOnly) parts.push("two shops or more");
+    return parts.length ? count + " matching products · " + parts.join(" · ") : "All checked offers";
   }
 
   /** One render of the whole board. At this size rebuilding is cheaper than diffing. */
@@ -144,10 +139,12 @@
       : R.empty();
 
     el.summary.innerHTML = R.summary(
-      L.boardSummary(entries.map(function (e) { return e.item; }), sources),
+      L.boardSummary(entries.map(function (entry) {
+        return Object.assign({}, entry.item, { offers: entry.matchingOffers });
+      }), sources),
       scopeSentence(entries.length),
     );
-    el.count.textContent = entries.length + " of " + items.length + " SKUs";
+    el.count.textContent = entries.length + " of " + items.length + " products";
     el.live.textContent = announce || "";
 
     var selected = null;
@@ -159,15 +156,21 @@
     el.panel.classList.toggle("is-open", showPanel);
     el.backdrop.hidden = !(showPanel && !DESKTOP.matches);
     if (showPanel) {
+      if (el.panel.dataset.item !== selected.item.id) el.panel.scrollTop = 0;
+      el.panel.dataset.item = selected.item.id;
       el.panelBody.innerHTML = R.detail(selected, sources);
       document.title = selected.item.name + " \u2014 Countertag";
     } else {
       el.panelBody.innerHTML = "";
       document.title = "Countertag \u2014 US Black Friday price comparison";
     }
-    document.body.classList.toggle("compare-open", showPanel && !DESKTOP.matches);
+    var mobilePanel = showPanel && !DESKTOP.matches;
+    document.body.classList.toggle("compare-open", mobilePanel);
+    document.querySelectorAll(".top, .intro, .filters, .summary, .list, .foot").forEach(function (section) {
+      section.inert = mobilePanel;
+    });
+    if (mobilePanel) el.panelClose.focus({ preventScroll: true });
     syncControls();
-    window.scrollTo(0, 0);
     window.__shotReady = true;
   }
 
@@ -219,6 +222,7 @@
         announceFilters();
       });
     });
+    el.sort.addEventListener("change", function () { state.sort = el.sort.value; render(); });
     el.reset.addEventListener("click", function () {
       Object.assign(state, L.EMPTY_FILTERS);
       el.query.focus();

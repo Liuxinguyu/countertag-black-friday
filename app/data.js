@@ -30,6 +30,24 @@
 // shared board-wide minute: two offers on one page share that page's instant because they came from one response.
 // ---------------------------------------------------------------------------------------------------------------
 const sources = {
+  dellBlackFriday: {
+    label: "Dell US Black Friday deals",
+    kind: "store",
+    url: "https://www.dell.com/en-us/shop/deals/top-pc-deals",
+    checked: "2026-11-28T12:51:10Z"
+  },
+  macrumorsWatch: {
+    label: "MacRumors Black Friday Apple Watch deals",
+    kind: "press",
+    url: "https://www.macrumors.com/2026/11/27/best-black-friday-apple-watch-deals-2026/",
+    checked: "2026-11-28T12:50:42Z"
+  },
+  macrumorsRoundup: {
+    label: "MacRumors Black Friday Apple roundup",
+    kind: "press",
+    url: "https://www.macrumors.com/2026/11/26/50-best-apple-black-friday-deals/",
+    checked: "2026-11-28T12:50:42Z"
+  },
   racknerd: {
     label: 'RackNerd Black Friday page',
     kind: 'store',
@@ -271,6 +289,42 @@ const items = [
         source: 'vergeSwitch', storeUrl: 'https://www.bestbuy.com/product/switch-2-mario-kart-world-bundle/J7GSL57WWG/sku/6689812',
         note: 'Best Buy SKU 6689812, the bundle the lead names, at the $499.99 MSRP Nintendo sets. Best Buy itself blocks reads.',
       },
+    ],
+  },
+  {
+    id: "dell-ds14270-so-14",
+    name: "Dell 14S",
+    variant: "Configuration DS14270_SO_14",
+    maker: "Dell",
+    category: "Laptops",
+    shot: "laptop",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 499.99, ref: 749.99, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/laptop-computers/spd/dell14sds14270/ds14270_so_14",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "amazon-b0hjb1cgr3",
+    name: "Apple Watch SE 3",
+    variant: "40 mm · GPS",
+    maker: "Apple",
+    category: "Wearables",
+    shot: "watch",
+    spec: "US cash price",
+    why: "MacRumors tracks this as a new low and reports $70 off.",
+    offers: [
+      {
+        store: "Amazon", price: 179, ref: 249, basis: "street", term: "cash",
+        source: "macrumorsWatch",
+        storeUrl: "https://www.amazon.com/dp/B0HJB1CGR3",
+        note: "Reference follows the publisher’s stated comparison price or its quoted dollar saving."
+      }
     ],
   },
   {
@@ -582,6 +636,368 @@ const items = [
         source: 'cometvps', storeUrl: 'https://cometvps.com/black-friday',
         note: 'Billed once a year, shown as about $1.08 a month. Sale ends Dec 6.',
       },
+    ],
+  },
+
+  // Final-round quotes from the pages cited above.
+  {
+    id: "dell-dc16250-so-44",
+    name: "Dell 16 Laptop",
+    variant: "Configuration DC16250_SO_44",
+    maker: "Dell",
+    category: "Laptops",
+    shot: "laptop",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 949.99, ref: 1349.99, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/laptop-computers/spd/dell16laptopdc16250/dc16250_so_44",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "dell-aw3226q-monitor",
+    name: "Alienware AW3226Q",
+    variant: "32-inch · 4K OLED",
+    maker: "Alienware",
+    category: "Monitors",
+    shot: "monitor",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 549.99, ref: 699.99, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/monitors/apd/alienware-32-4k-oled-gaming-monitor-aw3226q/aw3226q_monitor/-",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "dell-ac16250-so-22",
+    name: "Alienware 16 Aurora",
+    variant: "Configuration AC16250_SO_22",
+    maker: "Alienware",
+    category: "Laptops",
+    shot: "laptop",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 1099.99, ref: 1999.99, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/laptop-computers/spd/alienware16auroraac16250/ac16250_so_22",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "dell-db16250-fixed-13",
+    name: "Dell 16 Plus",
+    variant: "Configuration DB16250_FIXED_13",
+    maker: "Dell",
+    category: "Laptops",
+    shot: "laptop",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 1199.99, ref: 2079.99, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/laptop-computers/spd/dellplus16laptopdb16250/db16250_fixed_13",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "dell-s2725qs-monitor",
+    name: "Dell S2725QS",
+    variant: "27-inch · 4K",
+    maker: "Dell",
+    category: "Monitors",
+    shot: "monitor",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 217.99, ref: 299.99, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/monitors/apd/dell-s-27-4k-monitor-s2725qs/s2725qs_monitor/-",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "dell-aw3926qw",
+    name: "Alienware AW3926QW",
+    variant: "39-inch · 5K OLED",
+    maker: "Alienware",
+    category: "Monitors",
+    shot: "monitor",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 999.99, ref: 1099.99, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/monitors/apd/alienware-39-5k-oled-gaming-monitor-aw3926qw/aw3926qw/-",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "dell-ds16260-so-10",
+    name: "Dell 16S",
+    variant: "Configuration DS16260_SO_10",
+    maker: "Dell",
+    category: "Laptops",
+    shot: "laptop",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 949.99, ref: 1549.99, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/laptop-computers/spd/dell16sds16260/ds16260_so_10",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "dell-da16260-so-5",
+    name: "Dell XPS 16",
+    variant: "Configuration DA16260_SO_5",
+    maker: "Dell",
+    category: "Laptops",
+    shot: "laptop",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 2149.99, ref: 3149.99, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/laptop-computers/spd/xps16da16260/da16260_so_5",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "dell-77n8d",
+    name: "Alienware AW510K",
+    variant: "Low-profile mechanical keyboard",
+    maker: "Alienware",
+    category: "Accessories",
+    shot: "keyboard",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 79.99, ref: 129.99, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/gaming/apd/alienware-low-profile-rgb-mechanical-gaming-keyboard-aw510k/77n8d/-",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "dell-wd25z",
+    name: "Dell Pro Dock WD25Z",
+    variant: "WD25Z dock",
+    maker: "Dell",
+    category: "Accessories",
+    shot: "server",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 169.99, ref: 219.99, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/docks/apd/dell-pro-dock-wd25z/wd25z/-",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "dell-f72k06",
+    name: "Bose QuietComfort (2nd Gen)",
+    variant: "Black · 895491-0100",
+    maker: "Bose",
+    category: "Headphones",
+    shot: "overear",
+    spec: "US cash price",
+    why: "Dell’s own Black Friday quote. The dollar saving is measured against Dell’s estimated value.",
+    offers: [
+      {
+        store: "Dell", price: 219.0, ref: 359.0, basis: "est", term: "cash",
+        source: "dellBlackFriday",
+        storeUrl: "https://www.dell.com/en-us/shop/homeentertainment/apd/bose-quietcomfort-headphones-2nd-gen-black/f72k06/895491-0100",
+        note: "Dell’s reference is an estimate; independent price history was not established."
+      }
+    ],
+  },
+  {
+    id: "amazon-b0hj9vpb3c",
+    name: "Apple Watch SE 3",
+    variant: "44 mm · GPS",
+    maker: "Apple",
+    category: "Wearables",
+    shot: "watch",
+    spec: "US cash price",
+    why: "MacRumors tracks this as a new low for the 44 mm GPS model.",
+    offers: [
+      {
+        store: "Amazon", price: 209, ref: 279, basis: "street", term: "cash",
+        source: "macrumorsWatch",
+        storeUrl: "https://www.amazon.com/dp/B0HJ9VPB3C",
+        note: "Reference follows the publisher’s stated comparison price or its quoted dollar saving."
+      }
+    ],
+  },
+  {
+    id: "amazon-b0hjb63g4m",
+    name: "Apple Watch Series 12",
+    variant: "42 mm · GPS",
+    maker: "Apple",
+    category: "Wearables",
+    shot: "watch",
+    spec: "US cash price",
+    why: "MacRumors reports a $100 markdown on this GPS model.",
+    offers: [
+      {
+        store: "Amazon", price: 299, ref: 399, basis: "street", term: "cash",
+        source: "macrumorsWatch",
+        storeUrl: "https://www.amazon.com/dp/B0HJB63G4M",
+        note: "Reference follows the publisher’s stated comparison price or its quoted dollar saving."
+      }
+    ],
+  },
+  {
+    id: "amazon-b0hjbcgy95",
+    name: "Apple Watch Series 12",
+    variant: "46 mm · GPS",
+    maker: "Apple",
+    category: "Wearables",
+    shot: "watch",
+    spec: "US cash price",
+    why: "MacRumors reports a $100 markdown on the larger GPS model.",
+    offers: [
+      {
+        store: "Amazon", price: 349, ref: 449, basis: "street", term: "cash",
+        source: "macrumorsWatch",
+        storeUrl: "https://www.amazon.com/dp/B0HJBCGY95",
+        note: "Reference follows the publisher’s stated comparison price or its quoted dollar saving."
+      }
+    ],
+  },
+  {
+    id: "amazon-b0hbzpbvqj",
+    name: "Beats 360",
+    variant: "Amazon listing · over-ear",
+    maker: "Beats",
+    category: "Headphones",
+    shot: "overear",
+    spec: "US cash price",
+    why: "MacRumors reports earlier discounts of about $20, compared with $100 here.",
+    offers: [
+      {
+        store: "Amazon", price: 249, ref: 349, basis: "street", term: "cash",
+        source: "macrumorsRoundup",
+        storeUrl: "https://www.amazon.com/dp/B0HBZPBVQJ",
+        note: "Reference follows the publisher’s stated comparison price or its quoted dollar saving."
+      }
+    ],
+  },
+  {
+    id: "amazon-b0gr1bj72l",
+    name: "MacBook Air M5",
+    variant: "15-inch · 16 GB / 1 TB",
+    maker: "Apple",
+    category: "Laptops",
+    shot: "laptop",
+    spec: "US cash price",
+    why: "MacRumors calls this a new low for this configuration.",
+    offers: [
+      {
+        store: "Amazon", price: 1399.99, ref: 1799, basis: "street", term: "cash",
+        source: "macrumorsRoundup",
+        storeUrl: "https://www.amazon.com/dp/B0GR1BJ72L",
+        note: "Reference follows the publisher’s stated comparison price or its quoted dollar saving."
+      }
+    ],
+  },
+  {
+    id: "amazon-b0gr6bvys5",
+    name: "MacBook Neo",
+    variant: "256 GB SSD",
+    maker: "Apple",
+    category: "Laptops",
+    shot: "laptop",
+    spec: "US cash price",
+    why: "MacRumors says this matches its best tracked price since the summer price change.",
+    offers: [
+      {
+        store: "Amazon", price: 599.99, ref: 699, basis: "street", term: "cash",
+        source: "macrumorsRoundup",
+        storeUrl: "https://www.amazon.com/dp/B0GR6BVYS5",
+        note: "Reference follows the publisher’s stated comparison price or its quoted dollar saving."
+      }
+    ],
+  },
+  {
+    id: "amazon-b0hpgstxxx",
+    name: "MacBook Pro M6",
+    variant: "14-inch · 16 GB / 1 TB",
+    maker: "Apple",
+    category: "Laptops",
+    shot: "laptop",
+    spec: "US cash price",
+    why: "The publisher lists $250 off this exact memory and storage tier.",
+    offers: [
+      {
+        store: "Amazon", price: 1749, ref: 1999, basis: "street", term: "cash",
+        source: "macrumorsRoundup",
+        storeUrl: "https://www.amazon.com/dp/B0HPGSTXXX",
+        note: "Reference follows the publisher’s stated comparison price or its quoted dollar saving."
+      }
+    ],
+  },
+  {
+    id: "amazon-b0gqvpx1pj",
+    name: "iPad Air M4",
+    variant: "11-inch · 128 GB · Wi-Fi",
+    maker: "Apple",
+    category: "Tablets",
+    shot: "tablet",
+    spec: "US cash price",
+    why: "MacRumors reports $100 off and calls it one of the best prices since the summer price change.",
+    offers: [
+      {
+        store: "Amazon", price: 649, ref: 749, basis: "street", term: "cash",
+        source: "macrumorsRoundup",
+        storeUrl: "https://www.amazon.com/dp/B0GQVPX1PJ",
+        note: "Reference follows the publisher’s stated comparison price or its quoted dollar saving."
+      }
+    ],
+  },
+  {
+    id: "amazon-b0gr1pjyt8",
+    name: "Apple Studio Display",
+    variant: "Standard glass · tilt-only stand",
+    maker: "Apple",
+    category: "Monitors",
+    shot: "monitor",
+    spec: "US cash price",
+    why: "MacRumors reports a $200 markdown on this glass and stand combination.",
+    offers: [
+      {
+        store: "Amazon", price: 1399, ref: 1599, basis: "street", term: "cash",
+        source: "macrumorsRoundup",
+        storeUrl: "https://www.amazon.com/dp/B0GR1PJYT8",
+        note: "Reference follows the publisher’s stated comparison price or its quoted dollar saving."
+      }
     ],
   },
 ];

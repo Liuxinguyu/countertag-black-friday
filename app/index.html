@@ -45,8 +45,7 @@
     <div class="field field--grow">
       <label for="q">Search</label>
       <input id="q" name="q" type="search" autocomplete="off" spellcheck="false"
-             placeholder="airpods, vps, sony, adobe…" aria-describedby="q-hint">
-      <p class="hint" id="q-hint">Searches the product, the variant and the store names.</p>
+             placeholder="Try Apple Watch, Dell or WH1000XM5">
     </div>
     <div class="field">
       <label for="category">Category</label>
@@ -81,7 +80,14 @@
     <section class="list" aria-labelledby="list-heading">
       <div class="list__head">
         <h2 id="list-heading">Catalogue</h2>
-        <p class="list__count" id="result-count">0 of 0 SKUs</p>
+        <p class="list__count" id="result-count"></p>
+        <label class="list__sort">Sort
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="discount">Biggest discount</option>
+            <option value="recent">Recently checked</option>
+          </select>
+        </label>
       </div>
       <ul class="rows" id="rows"></ul>
     </section>

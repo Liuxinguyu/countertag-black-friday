@@ -54,8 +54,8 @@ function priceBar(offer) {
 }
 
 /** One offer inside the detail panel: store, cash price, term, reference, renewal, source and link. */
-function offerRow(offer, comparison, sources, index) {
-  const isBest = comparison.best === offer && comparison.priced.length > 1;
+function offerRow(offer, comparison, sources) {
+  const isBest = comparison.best?.price === offer.price && comparison.priced.length > 1;
   const isWorst = comparison.highest === offer && comparison.gap > 0;
   const badge = isBest ? '<span class="flag flag--best">lowest cash price</span>'
     : isWorst ? `<span class="flag flag--gap">+${usd(comparison.gap)} vs lowest</span>` : '';
@@ -67,6 +67,8 @@ function offerRow(offer, comparison, sources, index) {
       : '<span class="src">store page</span>';
   const renew = renewLabel(offer);
   const checked = offer.checked;
+  const citation = source ? `<a class="citation" href="${esc(source.url)}" target="_blank"
+    rel="noopener noreferrer">${esc(source.label)} &rarr;</a>` : '';
   return `
     <li class="offer${isBest ? ' offer--best' : ''}" data-store="${esc(offer.store)}">
       <div class="offer__store">
@@ -84,7 +86,7 @@ function offerRow(offer, comparison, sources, index) {
       ${priceBar(offer)}
       <div class="offer__ref">${referenceLine(offer)}${renew ? `<span class="renew">then ${esc(renew)}</span>` : ''}</div>
       <div class="offer__meta">
-        ${sourceBadge}
+        ${sourceBadge} ${citation}
         <span class="read">read ${esc(clock(checked))}</span>
       </div>
       <p class="offer__note">${esc(offer.note)}</p>
@@ -99,20 +101,16 @@ function withTimes(item) {
   };
 }
 
-/**
- * The list row on the left. The read time shown is the latest of the offers actually listed in that row, and a row
- * with one shop says so instead of implying a cross-store comparison it does not have.
- */
+/** The catalogue row uses the matching quote and its own source timestamp. */
 function row(entry, selectedId, sources) {
-  var item = entry.item, best = entry.best, matches = entry.matches, priced = entry.priced;
+  var item = entry.item, best = entry.shown || entry.best, priced = entry.priced;
   var isSelected = item.id === selectedId;
-  var stamps = priced.map(function (offer) { return offerChecked(offer, sources); }).filter(Boolean).sort();
-  var latest = stamps.length ? stamps[stamps.length - 1] : null;
+  var latest = best ? offerChecked(best, sources) : null;
   var refBit = best && best.basis !== 'none' && best.ref
     ? '<s class="row__ref">' + usd(best.ref) + '</s>'
     : '<span class="row__ref row__ref--none">price only</span>';
   var shopNote = priced.length > 1
-    ? priced.length + ' shops' + (matches > 1 ? ' &middot; ' + matches + ' at this price' : '')
+    ? priced.length + ' shops'
     : 'one shop';
   return '<li class="row' + (isSelected ? ' row--on' : '') + (best ? '' : ' row--empty') + '">' +
     '<a class="row__hit" href="#/compare/' + esc(item.id) + '" data-item="' + esc(item.id) + '"' +
@@ -126,13 +124,14 @@ function row(entry, selectedId, sources) {
         '<span class="row__variant">' + esc(item.variant) + '</span>' +
         '<span class="row__numbers">' +
           refBit + chip(best || { basis: 'none' }) +
-          '<span class="row__store">' + (best ? esc(best.store) : '\u2014') + '</span>' +
           '<span class="row__stores">' + shopNote + '</span>' +
           '<time class="row__time" datetime="' + esc(latest || '') + '">' +
             (latest ? 'read ' + esc(clock(latest)) : 'unread') + '</time>' +
         '</span>' +
       '</span>' +
-    '</a></li>';
+    '</a>' + (best?.storeUrl ? '<a class="row__visit" href="' + esc(best.storeUrl) +
+      '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + esc(item.name + ' at ' + best.store) +
+      '">' + esc(best.store) + ' &rarr;</a>' : '') + '</li>';
 }
 
 /** The detail panel: the comparison that makes the board worth using. */
@@ -145,15 +144,14 @@ function detail(entry, sources) {
     ? '<p class="detail__verdict">No shop published a cash price we could verify for this item, so there is nothing to compare.</p>'
     : others === 1
       ? `<p class="detail__verdict detail__verdict--single">
-           Only one shop published a price we could verify: <strong>${esc(best.store)}</strong> at ${usd(best.price)}.
-           ${saving !== null && saving > 0 ? `That is ${usd(saving)} off the ${esc(BASIS_LABEL[best.basis])},` : ''}
-           but this row is not a cross-shop comparison, because no second shop quoted the same item.
+           <strong>${esc(best.store)}</strong> is the only checked shop for this SKU.
+           ${saving !== null && saving > 0 ? `Save ${usd(saving)} against the ${esc(BASIS_LABEL[best.basis])}.` : ''}
          </p>`
       : `<p class="detail__verdict">
            <strong>${esc(best.store)}</strong> is the lowest of ${others} shops at ${usd(best.price)}${gap > 0 ? `, ${usd(gap)} under ${esc(highest.store)}` : ''}${matches > 1 ? `, and ${matches - 1} other ${matches - 1 === 1 ? 'shop charges' : 'shops charge'} the same` : ''}.
            ${saving !== null && saving > 0 ? `That is ${usd(saving)} off the ${esc(BASIS_LABEL[best.basis])}.` : ''}
          </p>`;
-  const list = item2.offers.map((offer) => (isPriced(offer) ? offer : null)).filter(Boolean);
+  const list = comparison.priced;
   return `
     <div class="detail__head">
       <span class="detail__cat">${esc(item.category)}</span>
@@ -174,15 +172,17 @@ function detail(entry, sources) {
         <span class="hero__store">${best ? esc(best.store) : 'none verified'}</span>
       </div>
       <div class="hero__gap">
-        <span class="hero__label">${gap > 0 ? 'cheapest to dearest' : others === 1 ? 'one shop only' : 'no gap to quote'}</span>
-        <span class="hero__gapvalue">${gap > 0 ? usd(gap) : '—'}</span>
+        <span class="hero__label">${gap > 0 ? 'cheapest to dearest' : others === 1 && saving > 0 ? 'reference savings' : others === 1 ? 'one shop only' : 'no gap to quote'}</span>
+        <span class="hero__gapvalue">${gap > 0 ? usd(gap) : saving > 0 ? usd(saving) : '—'}</span>
         <span class="hero__gapref">${pct !== null ? `${pct}% off ${usd(best.ref)}` : 'no reference price'}</span>
       </div>
     </div>
+    ${entry.shown && entry.shown !== entry.best ? `<p class="detail__verdict">Matching offer:
+      <strong>${esc(entry.shown.store)}</strong> at ${usd(entry.shown.price)}. All checked shops appear below.</p>` : ''}
     ${headline}
     <p class="detail__why">${esc(item.why)}</p>
     <h3 class="detail__sub">${others === 1 ? 'The one priced offer for this SKU' : 'Same SKU, ' + others + ' priced offers'}</h3>
-    <ul class="offers">${list.map((offer, i) => offerRow(offer, comparison, sources, i)).join('')}</ul>
+    <ul class="offers">${list.map((offer) => offerRow(offer, comparison, sources)).join('')}</ul>
     <p class="detail__basis">
       Reference price here means: ${esc(BASIS_LABEL[best?.basis ?? 'none'])}.
       A gift card or bundled extra is never taken off a paid price on this board, and a monthly payment shown by a
@@ -221,8 +221,7 @@ function summary(summaryData, scope) {
 function empty() {
   return `<li class="empty">
     <p><strong>Nothing matches that combination.</strong></p>
-    <p>Clear the search box, choose “All categories”, or lower the minimum discount. Filtering to 30% or more and a
-    single store at once is often empty on a board this small.</p>
+    <p>Try a different search or clear filters to see the full catalogue.</p>
   </li>`;
 }
 

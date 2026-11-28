@@ -124,7 +124,19 @@ const server = () =>
     'Line drawing of a rack of servers',
   );
 
-const ART = { earbud, overear, console, laptop, tablet, watch, controller, license, server };
+const monitor = () => WRAP(`${shadow}
+  <rect x="17" y="13" width="86" height="53" rx="5" fill="var(--art-body)"/>
+  <rect x="22" y="18" width="76" height="43" rx="2" fill="var(--art-glass)"/>
+  <path d="M60 66v13m-17 0h34" stroke="var(--art-body)" stroke-width="5" stroke-linecap="round"/>
+`, 'Monitor');
+
+const keyboard = () => WRAP(`${shadow}
+  <rect x="12" y="27" width="96" height="47" rx="7" fill="var(--art-body)"/>
+  <path d="M22 39h76M22 49h76M22 59h19m7 0h25m7 0h18"
+    stroke="var(--art-glass)" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 4"/>
+`, 'Keyboard');
+
+const ART = { monitor, keyboard, earbud, overear, console, laptop, tablet, watch, controller, license, server };
 
 function art(kind) {
   return (ART[kind] ?? license)();
